@@ -18,6 +18,9 @@ You also need Chrome or Edge, and [uv](https://docs.astral.sh/uv/), which runs t
 
 `examples/` has a made-up resume that shows the format and the finished PDF.
 
+## Your profile database
+Tell Claude about your jobs and projects once, in as much detail as you like. For each job posting it searches that information by meaning, using a small model on your own computer, and builds a resume from what really matches. Try "interview me about my projects" or "which of my projects involve streaming?"
+
 ## Where jobs come from
 - `scripts/fetch_boards.py` reads company job boards on Greenhouse, Lever and Ashby.
 - `scripts/fetch_repos.py` reads GitHub projects that maintain job data, listed in `references/sources.json`:
@@ -29,12 +32,14 @@ You also need Chrome or Edge, and [uv](https://docs.astral.sh/uv/), which runs t
 To add a repo that uses one of these formats, add an entry to `references/sources.json`.
 
 ## Privacy
-Your details are saved in `.job-hunter` in your home folder, not here. Never commit that folder, a real resume or a real application.
+Your profile, the jobs found and your applications are saved in one SQLite file, `.job-hunter/jobs.db` in your home folder, not here. It is not encrypted. Never commit that folder, a real resume or a real application.
 
 ## Contributing
-Work on a branch and open a pull request. Run the test first; it uses a fake form and sends nothing:
+Work on a branch and open a pull request. Run the tests first; they use a fake form and send nothing:
 ```
 uv run --no-project --with playwright tests/test_fill_form.py
+uv run --no-project tests/test_tracker.py
+uv run --no-project --with fastembed tests/test_search.py
 ```
 Forms have been tried on Windows with Greenhouse. Ashby and Lever filling, Mac and Linux still need testing.
 

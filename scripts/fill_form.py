@@ -22,12 +22,15 @@ working if any answer changes, so what the person approved is what gets sent.
 Sign-ins, one-time codes and CAPTCHAs are left to the person in the same window.
 Exit codes: 0 fine, 2 the person must do something, 1 error.
 """
-import argparse, csv, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, time
+import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, time
 import urllib.request
+from contextlib import closing
 from pathlib import Path
 
-HOME = Path(os.environ.get("JOB_HUNTER_HOME") or Path.home() / ".job-hunter")
-PROFILE, STATE, LOG = HOME / "browser", HOME / "form_state.json", HOME / "applications.csv"
+import tracker
+
+HOME = tracker.home()
+PROFILE, STATE = HOME / "browser", HOME / "form_state.json"
 NEEDS_PERSON = 2
 
 SENSITIVE = re.compile(
@@ -375,19 +378,15 @@ def cmd_check(pw, a):
     print("Review code:", code_for(page, fields), "- use it only after the person says yes to exactly these answers.")
 
 def already_logged(url, a):
-    if not LOG.exists(): return None
-    with LOG.open(encoding="utf-8", newline="") as f:
-        return next((r for r in csv.DictReader(f) if (r.get("link") == url or (norm(r.get("company")), norm(r.get("role"))) == (norm(a.company), norm(a.role))) and r.get("status") in ("submitted", "uncertain")), None)
+    with closing(tracker.connect()) as db: return tracker.applied(db, url, a.company, a.role)
 
 def auto_problems(page, fields, s):
     """Reasons this form may not be sent without asking the person."""
     f = HOME / "settings.json"
     conf = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     if conf.get("auto_submit") is not True: return ["auto-submit is off in settings.json"]
-    out, today = [], 0
-    if LOG.exists():
-        with LOG.open(encoding="utf-8", newline="") as h:
-            today = sum(r.get("date") == dt.date.today().isoformat() for r in csv.DictReader(h))
+    out = []
+    with closing(tracker.connect()) as db: today = tracker.sent_today(db)
     if today >= conf.get("auto_submit_daily_limit", 10): out.append(f"daily limit reached ({today} sent today)")
     if not s.get("fill_code") or s["fill_code"] != code_for(page, fields): out.append("the last fill had problems, or the form changed since")
     out += [f"required and empty: {x['label'] or x['key']}" for x in fields if x["required"] and empty(x)]
@@ -397,11 +396,8 @@ def auto_problems(page, fields, s):
     return out + [f"needs the person: {b}" for b in blockers(page)]
 
 def log(a, url, status):
-    new = not LOG.exists()
-    with LOG.open("a", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
-        if new: w.writerow(["date", "company", "role", "link", "resume", "status"])
-        w.writerow([dt.date.today().isoformat(), a.company, a.role, url, a.resume or "", status])
+    with closing(tracker.connect()) as db, db:
+        tracker.add_application(db, a.company, a.role, url, a.resume, status, load_state().get("sent"))
 
 def cmd_submit(pw, a):
     page = current_page(pw); frame, fields = scan(page)
@@ -420,6 +416,7 @@ def cmd_submit(pw, a):
         b = frame.get_by_role("button", name=re.compile(r"^\W*(submit|send)( my| your)?( application)?\W*$", re.I))
         if b.count() != 1: sys.exit(f"Found {b.count()} submit buttons, expected 1. Let the person press it.")
         if THANKS.search(frame.evaluate("() => document.body.innerText")): s["ambiguous"] = True
+        s["sent"] = {x["label"] or x["key"]: "(given, not stored)" if x["sensitive"] else x["value"] for x in fields if not empty(x)}
         s["clicked"] = True; save_state(s)
         b.click()
     end = time.time() + 20

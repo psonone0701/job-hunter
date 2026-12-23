@@ -10,3 +10,5 @@ settings.json
 !examples/john_doe_resume.pdf
 *.zip
 .env
+*.db
+*.db-*
