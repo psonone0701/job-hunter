@@ -39,6 +39,7 @@ SENSITIVE = re.compile(
     r"salary|compensation|\bctc\b|\bpay\b|notice period|start date|how soon|sponsor|visa|work permit|authori[sz]|"
     r"legally|right to work|convict|criminal|felony|background check|non.?compete|employment agreement|restriction|"
     r"consent|\bagree\b|acknowledg|certify|declar|privacy|terms|accommodation|adjustments|relocat|"
+    r"recorded|recording|artificial intelligence|opt(ing)? out|(mailing|home|residential|street|permanent) address|previously (been )?employed|"
     r"passport|aadhaar|\bpan\b|social security|\bssn\b|bank", re.I)
 
 SCAN = r"""() => {
