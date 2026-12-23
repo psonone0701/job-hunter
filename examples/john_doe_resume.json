@@ -1,0 +1,31 @@
+{
+ "name": "John Doe",
+ "headline": "Software Engineer · Backend Platforms · Python · LLM Agents",
+ "contact": [["john.doe@example.com", "mailto:john.doe@example.com"], ["+1 555 010 0100", null], ["example.com/john-doe", "https://example.com/john-doe"]],
+ "sections": [
+  {"title": "Summary", "text": "Software engineer with six years of experience building backend services and internal platforms. I run a job-execution platform in production at Example Analytics, and built HelpPilot, a support assistant that drafts replies for a person to approve."},
+  {"title": "Technical skills", "skills": [
+   ["Backend", "Python (primary), FastAPI, SQLAlchemy, REST, OpenAPI, pytest"],
+   ["LLM applications", "LangGraph, tool calling, structured outputs, retrieval (RAG), embeddings"],
+   ["Data", "PostgreSQL (pgvector), Redis, SQLite"],
+   ["Infrastructure", "Docker, Kubernetes, Helm, GitHub Actions, Linux"],
+   ["Other languages", "Go, SQL, TypeScript"]]},
+  {"title": "Featured project", "items": [
+   {"role": "HelpPilot", "org": "Customer Support Assistant", "dates": "Self-Project", "note": "Drafts answers to support emails from a company's help pages. Python, FastAPI, LangGraph, PostgreSQL.",
+    "bullets": [
+     "Sorts each email by topic, finds matching help pages with vector and keyword search, and drafts a reply with links to its sources.",
+     "Waits for a person to approve every reply before anything is sent.",
+     "Checks each change against a set of 50 sample emails in continuous integration."]}]},
+  {"title": "Experience", "items": [
+   {"role": "Software Engineer", "org": "Example Analytics", "dates": "Mar 2023 – Present", "bullets": [
+     "Own the platform that runs customers' scheduled data jobs, from design to on-call support.",
+     "Reduced waiting time by keeping a small pool of workers ready instead of starting one for each job.",
+     "Added memory and time limits for each job, with tests that confirm runaway jobs are stopped.",
+     "Moved the most heavily used service from Python to Go to lower its memory use."]},
+   {"role": "Junior Software Engineer", "org": "Sample Systems", "dates": "Jun 2020 – Mar 2023", "bullets": [
+     "Built a FastAPI service that set up test servers on request, replacing a manual process.",
+     "Wrote and documented REST APIs used by three other teams.",
+     "Created an automated integration-test suite that runs in Docker."]}]},
+  {"title": "Education", "items": [{"role": "B.Sc., Computer Science", "org": "Example University", "dates": "2016 – 2020"}]}
+ ]
+}

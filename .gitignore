@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.job-hunter/
+profile.md
+applications.csv
+form_state.json
+settings.json
+*.png
+*.pdf
+!examples/john_doe_resume.pdf
+*.zip
+.env

@@ -1,0 +1,14 @@
+<!doctype html><title>Fake job</title><body><h1>Fake job</h1><form id=f>
+<label for=first_name>First Name*</label><input id=first_name required>
+<label for=phone>Phone*</label><input id=phone type=tel required>
+<div class=field><label for=resume>Resume*</label><input type=file id=resume required></div>
+<div class=field><label for=c>Country</label><select id=c><option value="">Pick<option value=1>India<option value=2>Indonesia</select></div>
+<fieldset><legend>Remote?*</legend><label><input type=radio name=rem value=y required>Yes</label><label><input type=radio name=rem value=n>No</label></fieldset>
+<fieldset><legend>Languages</legend><label><input type=checkbox name=l1>Python</label><label><input type=checkbox name=l2>Go</label></fieldset>
+<div class=field><label for=sal>Expected salary*</label><input id=sal required></div>
+<div class=field><label>Lead a team?</label><div role=group><button type=button aria-pressed=false>Yes</button><button type=button aria-pressed=false>No</button><input type=checkbox name=lead style="width:0"></div></div>
+<input name=website style="position:absolute;left:0;opacity:0" aria-label=Honeypot>
+<label><input type=checkbox name=ok>I agree to the privacy policy</label>
+<button type=submit>Submit application</button></form><script>
+document.querySelectorAll('[role=group] button').forEach(b=>b.onclick=()=>b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+f.onsubmit=e=>{e.preventDefault();localStorage.n=(+localStorage.n||0)+1;if(location.hash!='#silent')document.body.innerHTML='<h1>Thank you for applying</h1>'}</script>

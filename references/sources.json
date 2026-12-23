@@ -1,0 +1,22 @@
+[
+ {"name": "stapply", "type": "parquet", "default": true,
+  "repo": "https://github.com/kalil0321/ats-scrapers",
+  "url": "https://storage.stapply.ai/jobs/v1/all.parquet",
+  "covers": "Millions of jobs worldwide, refreshed about daily: Workday, SmartRecruiters, Oracle, Keka, Darwinbox, Zoho Recruit, Greenhouse, Lever, Ashby, Wellfound, Google, Amazon and more. Data is CC0."},
+ {"name": "simplify-new-grad", "type": "listings", "default": false,
+  "repo": "https://github.com/SimplifyJobs/New-Grad-Positions",
+  "url": "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json",
+  "covers": "Entry-level tech roles, mostly US and Canada."},
+ {"name": "simplify-internships", "type": "listings", "default": false,
+  "repo": "https://github.com/SimplifyJobs/Summer2027-Internships",
+  "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json",
+  "covers": "Tech internships, mostly US and Canada."},
+ {"name": "vanshb03-new-grad", "type": "listings", "default": false,
+  "repo": "https://github.com/vanshb03/New-Grad-2027",
+  "url": "https://raw.githubusercontent.com/vanshb03/New-Grad-2027/dev/.github/scripts/listings.json",
+  "covers": "Entry-level tech roles, mostly US."},
+ {"name": "career-ops", "type": "registry", "default": false,
+  "repo": "https://github.com/career-ops-hq/career-ops",
+  "url": "https://raw.githubusercontent.com/career-ops-hq/career-ops/main/employers/boards",
+  "covers": "Directory of company job boards, no jobs. Used by --find-boards. Data is CC BY 4.0, by Santiago Fernandez de Valderrama."}
+]
